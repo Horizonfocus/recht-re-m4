@@ -1,0 +1,28 @@
+gradient check: finite difference -67.60438317 vs analytic -67.60438318
+   dim  8 start 0: -lambda_min = 357.28461279  (471 it)   exceeds 404.530624: False
+   dim  8 start 1: -lambda_min = 353.62677869  (395 it)   exceeds 404.530624: False
+   dim  8 start 2: -lambda_min = 293.33880528  (107 it)   exceeds 404.530624: False
+   dim  8 start 3: -lambda_min = 340.33921728  (261 it)   exceeds 404.530624: False
+   dim 12 start 0: -lambda_min = 348.64442341  (521 it)   exceeds 404.530624: False
+   dim 12 start 1: -lambda_min = 339.79184982  (272 it)   exceeds 404.530624: False
+   dim 12 start 2: -lambda_min = 322.42555202  (303 it)   exceeds 404.530624: False
+   dim 12 start 3: -lambda_min = 290.82006395  (114 it)   exceeds 404.530624: False
+   dim 16 start 0: -lambda_min = 366.49642790  (754 it)   exceeds 404.530624: False
+   dim 16 start 1: -lambda_min = 363.48432687  (618 it)   exceeds 404.530624: False
+   dim 16 start 2: -lambda_min = 325.08983107  (297 it)   exceeds 404.530624: False
+   dim 16 start 3: -lambda_min = 337.56627988  (169 it)   exceeds 404.530624: False
+   dim 22 start 0: -lambda_min = 352.94125446  (651 it)   exceeds 404.530624: False
+   dim 22 start 1: -lambda_min = 333.15109527  (247 it)   exceeds 404.530624: False
+   dim 22 start 2: -lambda_min = 351.85663925  (560 it)   exceeds 404.530624: False
+   dim 22 start 3: -lambda_min = 358.66937246  (591 it)   exceeds 404.530624: False
+best: 366.4964278983  vs proven sharp value 404.53062414266117  (131s)
+   upper side dim  3 start 0: lambda_max = 839.99999970   exceeds 840: False
+   upper side dim  3 start 1: lambda_max = 839.99999983   exceeds 840: False
+   upper side dim  3 start 2: lambda_max = 839.99999985   exceeds 840: False
+   upper side dim  7 start 0: lambda_max = 839.99999966   exceeds 840: False
+   upper side dim  7 start 1: lambda_max = 839.99999993   exceeds 840: False
+   upper side dim  7 start 2: lambda_max = 839.99999970   exceeds 840: False
+   upper side dim 12 start 0: lambda_max = 839.99999996   exceeds 840: False
+   upper side dim 12 start 1: lambda_max = 839.99999907   exceeds 840: False
+   upper side dim 12 start 2: lambda_max = 839.99999912   exceeds 840: False
+upper side best: 839.9999999596 vs proven sharp value 840.0

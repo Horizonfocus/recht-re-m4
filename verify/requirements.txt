@@ -1,0 +1,4 @@
+# needed only to VERIFY the certificates (exact arithmetic)
+sympy>=1.12
+python-flint>=0.6
+numpy>=1.24

@@ -1,0 +1,17 @@
+[360] lambda* = 360.000000000 side -1 face=False: SDP optimal, margin t = 4.439e-02 (25s)
+[360]   pivot correction max 2.84e-14; exact identity True; blocks PD [True, True, True, True, True, True, True]; min pivots ['4.6e-02', '4.6e-02', '4.6e-02', '4.6e-02', '4.6e-02', '4.6e-02', '9.4e-02'] (27s)
+[360]   R R^T + E certificates: bits [24, 24, 24, 24, 24, 24, 24], min slack 2.22e-02
+  => certified lambda2(4,6) <= 360.000000000: True  (28s)
+
+/home/claude/work/rr/certlib.py:122: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver='CLARABEL', tol_gap_abs=tol, tol_gap_rel=tol, tol_feas=tol, max_iter=max_iter)
+[197.568] lambda* = 197.568000000 side -1 face=False: SDP optimal_inaccurate, margin t = -7.958e-10 (20s)
+[197.568]   pivot correction max 1.17e-12; exact identity True; blocks PD [False, False, False, False, False, False, True]; min pivots ['-6.3e-08', '-7.6e-08', '-2.7e-07', '-2.9e-09', '-6.0e-09', '-9.0e-09', '1.6e-08'] (22s)
+[197.568]   PSD certificate FAILED
+  => certified lambda2(4,6) <= 197.568000000: False  (22s)
+
+[197.5677] lambda* = 197.567700000 side -1 face=False: SDP optimal_inaccurate, margin t = -1.806e-07 (21s)
+[197.5677]   pivot correction max 3.69e-11; exact identity True; blocks PD [False, False, False, False, False, False, False]; min pivots ['-3.0e-08', '-3.0e-08', '-2.9e-06', '-2.9e-06', '-2.9e-06', '-2.9e-06', '-3.0e-08'] (23s)
+[197.5677]   PSD certificate FAILED
+  => certified lambda2(4,6) <= 197.567700000: False  (23s)
+

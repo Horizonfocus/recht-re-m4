@@ -1,0 +1,127 @@
+=== certificates/cert44_lambda1_le_24.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True]  (0.1s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Y[4]']: [True, True, True, True, True]; covers all PSD blocks: True; min slack 9.94e-03; bits [24, 24, 24, 24, 24]  (0.1s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (0.8s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (1.1s)
+VERIFIED
+=== certificates/cert44_lambda2_le_16384_729_exact.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True]  (0.1s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]']: [True, True, True, True, True]; covers all PSD blocks: True; min slack 3.75e-07; bits [24, 24, 24, 24, 24]  (0.1s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (0.7s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (1.0s)
+VERIFIED
+=== certificates/cert44_lambda2_le_24.json
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True]  (0.0s)
+(1c) R R^T + diagonally dominant E for ['Y[0]', 'Y[1]', 'Y[2]', 'Y[3]', 'Y[4]']: [True, True, True, True, True]; covers all PSD blocks: True; min slack 2.08e-03; bits [24, 24, 24, 24, 24]  (0.0s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (0.7s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (0.9s)
+VERIFIED
+=== certificates/cert45_lambda1_le_120.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True]  (0.1s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Y[5]']: [True, True, True, True, True, True]; covers all PSD blocks: True; min slack 1.87e-02; bits [24, 24, 24, 24, 24, 24]  (0.1s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (2.1s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (2.7s)
+VERIFIED
+=== certificates/cert45_lambda1_le_120_sym.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True]  (0.1s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Y[5]']: [True, True, True, True, True, True]; covers all PSD blocks: True; min slack 1.95e-03; bits [24, 24, 24, 24, 24, 24]  (0.1s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (1.9s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (2.4s)
+VERIFIED
+=== certificates/cert45_lambda2_le_120.json
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True]  (0.1s)
+(1c) R R^T + diagonally dominant E for ['Y[0]', 'Y[1]', 'Y[2]', 'Y[3]', 'Y[4]', 'Y[5]']: [True, True, True, True, True, True]; covers all PSD blocks: True; min slack 1.67e-02; bits [24, 24, 24, 24, 24, 24]  (0.1s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (2.0s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (2.6s)
+VERIFIED
+=== certificates/cert45_lambda2_le_831875_10368_exact.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True]  (0.3s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]']: [True, True, True, True, True, True]; covers all PSD blocks: True; min slack 8.04e-09; bits [32, 32, 32, 32, 32, 24]  (0.4s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (2.1s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (3.0s)
+VERIFIED
+=== certificates/cert46_lambda1_le_360.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True]  (0.3s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Y[6]']: [True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 2.31e-02; bits [24, 24, 24, 24, 24, 24, 24]  (0.4s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (4.9s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (6.3s)
+VERIFIED
+=== certificates/cert46_lambda1_le_360_sym.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True]  (0.2s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Y[6]']: [True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 1.89e-03; bits [24, 24, 24, 24, 24, 24, 24]  (0.3s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (4.1s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (5.4s)
+VERIFIED
+=== certificates/cert46_lambda2_le_24696_125_exact.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True]  (0.8s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Z_reduced[6]']: [True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 2.47e-06; bits [24, 24, 24, 24, 24, 24, 24]  (0.8s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (4.7s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (6.4s)
+VERIFIED
+=== certificates/cert46_lambda2_le_360.json
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True]  (0.2s)
+(1c) R R^T + diagonally dominant E for ['Y[0]', 'Y[1]', 'Y[2]', 'Y[3]', 'Y[4]', 'Y[5]', 'Y[6]']: [True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 2.22e-02; bits [24, 24, 24, 24, 24, 24, 24]  (0.2s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (4.9s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (6.2s)
+VERIFIED
+=== certificates/cert47_lambda1_le_840_fullsize.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True, True]  (0.8s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Z_reduced[6]', 'Y[7]']: [True, True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 2.51e-02; bits [24, 24, 24, 24, 24, 24, 24, 24]  (1.0s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (11.5s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (14.2s)
+VERIFIED
+=== certificates/cert47_lambda1_le_840_sym.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True, True]  (0.6s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Z_reduced[6]', 'Y[7]']: [True, True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 1.66e-03; bits [24, 24, 24, 24, 24, 24, 24, 24]  (0.7s)
+(2) sympy: expand(sum_k tr(...) - (lam - p)) == 0 : True  (8.8s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (11.3s)
+VERIFIED
+=== certificates/cert47_lambda2_le_11796113_29160_exact.json
+(1b) Y_k == P Z_k P^T exactly for the reduced blocks: True
+(1) positive definiteness via Sylvester minors: [True, True, True, True, True, True, True, True]  (2.4s)
+(1c) R R^T + diagonally dominant E for ['Z_reduced[0]', 'Z_reduced[1]', 'Z_reduced[2]', 'Z_reduced[3]', 'Z_reduced[4]', 'Z_reduced[5]', 'Z_reduced[6]', 'Z_reduced[7]']: [True, True, True, True, True, True, True, True]; covers all PSD blocks: True; min slack 4.60e-10; bits [40, 40, 40, 40, 40, 40, 40, 24]  (2.5s)
+(2) sympy: expand(sum_k tr(...) - (lam + p)) == 0 : True  (10.7s)
+(3) exact evaluation at 2 random rational 3x3 tuples: identity holds: True  (14.5s)
+VERIFIED
+=== extremal/extremal44_exact_dim7.json
+(a) G symmetric PD: True (all matrices symmetric: True);  (c) first basis vector is the empty word, <e,e>_G = 1: True
+(b) M_i PSD: [True, True, True, True] ranks [6, 6, 6, 6];  nG - sum M_i PSD: True rank 3  (0.0s)
+(d) rho = <p(X)e,e>_G = -16384/729 = -22.474622770919;  -rho == lambda* (16384/729): True  (0.0s)
+    numerically: min eig A_i = -2.90e-16, max eig sum A_i = 4.000000000000, lambda_min p(A) = -22.474622770919
+    spectrum of A_0: [-0.        0.12606   0.12606   0.25      1.762829  1.762829  2.222222]
+VERIFIED: lambda2(4,4) >= 16384/729
+=== extremal/extremal45_exact_dim11.json
+(a) G symmetric PD: True (all matrices symmetric: True);  (c) first basis vector is the empty word, <e,e>_G = 1: True
+(b) M_i PSD: [True, True, True, True, True] ranks [10, 10, 10, 10, 10];  nG - sum M_i PSD: True rank 6  (0.1s)
+(d) rho = <p(X)e,e>_G = -831875/10368 = -80.234857253086;  -rho == lambda* (831875/10368): True  (0.1s)
+    numerically: min eig A_i = -1.09e-16, max eig sum A_i = 5.000000000000, lambda_min p(A) = -80.234857253087
+    spectrum of A_0: [0.       0.09977  0.09977  0.09977  0.25     0.25     0.25     1.914119
+ 1.914119 1.914119 2.708333]
+VERIFIED: lambda2(4,5) >= 831875/10368
+=== extremal/extremal46_exact_dim16.json
+(a) G symmetric PD: True (all matrices symmetric: True);  (c) first basis vector is the empty word, <e,e>_G = 1: True
+(b) M_i PSD: [True, True, True, True, True, True] ranks [15, 15, 15, 15, 15, 15];  nG - sum M_i PSD: True rank 10  (0.3s)
+(d) rho = <p(X)e,e>_G = -24696/125 = -197.568000000000;  -rho == lambda* (24696/125): True  (0.5s)
+    numerically: min eig A_i = -3.70e-17, max eig sum A_i = 6.000000000000, lambda_min p(A) = -197.568000000000
+    spectrum of A_0: [0.       0.082651 0.082651 0.082651 0.082651 0.25     0.25     0.25
+ 0.25     0.25     0.25     2.117349 2.117349 2.117349 2.117349 3.2     ]
+VERIFIED: lambda2(4,6) >= 24696/125
+=== extremal/extremal47_exact_dim22.json
+(a) G symmetric PD: True (all matrices symmetric: True);  (c) first basis vector is the empty word, <e,e>_G = 1: True
+(b) M_i PSD: [True, True, True, True, True, True, True] ranks [21, 21, 21, 21, 21, 21, 21];  nG - sum M_i PSD: True rank 15  (1.1s)
+(d) rho = <p(X)e,e>_G = -11796113/29160 = -404.530624142661;  -rho == lambda* (11796113/29160): True  (1.9s)
+    numerically: min eig A_i = -1.78e-15, max eig sum A_i = 7.000000000000, lambda_min p(A) = -404.530624142661
+    spectrum of A_0: [0.       0.070617 0.070617 0.070617 0.070617 0.070617 0.25     0.25
+ 0.25     0.25     0.25     0.25     0.25     0.25     0.25     0.25
+ 2.340495 2.340495 2.340495 2.340495 2.340495 3.694444]
+VERIFIED: lambda2(4,7) >= 11796113/29160

@@ -1,0 +1,9 @@
+# needed to REBUILD the certificates (numerical search + exact rounding)
+cvxpy>=1.4
+clarabel>=0.7
+sdpa-multiprecision>=0.2.3
+mpmath>=1.3
+scipy>=1.10
+numpy>=1.24
+sympy>=1.12
+python-flint>=0.6

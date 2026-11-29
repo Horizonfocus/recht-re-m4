@@ -1,0 +1,9 @@
+   face system: 10032 equations, rank 10025 = #eq - 7 (structural: 9800 long rows with pivots, core 232 x 281 of rank 225; 7 exact dependencies verified) (0.5s)
+/home/claude/work/rr/certlib.py:122: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver='CLARABEL', tol_gap_abs=tol, tol_gap_rel=tol, tol_feas=tol, max_iter=max_iter)
+[upper side @ 840 (tight, face, full size)] lambda* = 840.000000000 side +1 face=True: SDP optimal_inaccurate, margin t = 5.011e-02 (135s)
+   face_correct: core 232 equations x 281 parameters, rank 225; max core correction 6.74e-10 (0.4s)
+[upper side @ 840 (tight, face, full size)]   exact identity True; Z_k PD [True, True, True, True, True, True, True] min pivots ['7.5e-02', '7.2e-02', '6.6e-02', '6.2e-02', '5.8e-02', '5.5e-02', '5.2e-02']; Y_n PD True min pivot 9.3e-02 (145s)
+[upper side @ 840 (tight, face, full size)]   R R^T + E certificates: bits [24, 24, 24, 24, 24, 24, 24, 24], min slack 2.51e-02
+CERTIFIED lambda1(4,7) <= 840 (full-size construction): True   total 145s
+exported cert47_lambda1_le_840_fullsize.json

@@ -1,0 +1,8 @@
+n=7: S_7-reduced: 59 Stab(0)-parameters (Y_0) + 22 S_n-parameters (Y_n); 51 orbit equations, rank 51  (0s)
+   SDPA-GMP SOS (lambda - p): pdOPT, 49 it, primalError 2.5e-49, dualError 2.6e-31, mu 3.6e-29;  lambda1 ~ 839.99999999999999999999999999591249  (target 840)
+   analytic centre: |Y_0 e| = 1.2e-28; eig(Y_0): -1.78e-31, then 0.00335038 ... 1811.5;  eig(Y_n) min 0.103159 max 484.313
+   exact pivot correction: 108 equations of rank 58 in 81 unknowns; |det C_P| = 21885878755916434560; max correction 1.7e-06; max denominator 11 digits; ALL equations exact: True
+   full identity lambda* - p = sum ... (all 10032 canonical words): True;  Y_0 e = 0 exactly: True
+   Z_0 (56x56) PD True (min eig 3.3390e-03, min LDL pivot 5.708e-02);  Y_n (57x57) PD True (min eig 1.0316e-01);  R R^T + E: bits 24/24, ok True
+==> lambda1(4,7) <= 840: CERTIFIED (exact)  (16s)
+   wrote cert47_lambda1_le_840_sym.json

@@ -1,0 +1,45 @@
+PASS  n=4: kappa_n formula = 16384/729 = factorization; c_n = 24
+PASS  n=4: decimal 22.4746227709... is a correct truncation
+PASS  n=4: kappa/c = 0.9364 (4 decimals)
+PASS  n=4: r_n = (n^2-n+2)/2 = 1+(n-1)+C(n-1,2) = 7 = extremal file size
+PASS  n=4: kernels dims q-C(n,2), q-C(n-1,2) = [15, 18]
+PASS  n=5: kappa_n formula = 831875/10368 = factorization; c_n = 120
+PASS  n=5: decimal 80.2348572530... is a correct truncation
+PASS  n=5: kappa/c = 0.6686 (4 decimals)
+PASS  n=5: r_n = (n^2-n+2)/2 = 1+(n-1)+C(n-1,2) = 11 = extremal file size
+PASS  n=5: kernels dims q-C(n,2), q-C(n-1,2) = [21, 25]
+PASS  n=6: kappa_n formula = 24696/125 = factorization; c_n = 360
+PASS  n=6: decimal 197.568... is a correct truncation
+PASS  n=6: kappa/c = 0.5488 (4 decimals)
+PASS  n=6: r_n = (n^2-n+2)/2 = 1+(n-1)+C(n-1,2) = 16 = extremal file size
+PASS  n=6: kernels dims q-C(n,2), q-C(n-1,2) = [28, 33]
+PASS  n=7: kappa_n formula = 11796113/29160 = factorization; c_n = 840
+PASS  n=7: decimal 404.5306241426... is a correct truncation
+PASS  n=7: kappa/c = 0.4816 (4 decimals)
+PASS  n=7: r_n = (n^2-n+2)/2 = 1+(n-1)+C(n-1,2) = 22 = extremal file size
+PASS  n=7: kernels dims q-C(n,2), q-C(n-1,2) = [36, 42]
+PASS  #equations 735, 2046, 4816, 10032
+PASS  full-size upper smallest reduced-block eigenvalue rounds to 0.0199, 0.0373, 0.0462, 0.0501
+PASS  symmetric upper certificates: smallest eigenvalues within 3e-3..4e-3
+PASS  exact-lambda2 certificates: smallest eigenvalues within 9e-10..7e-6
+PASS  all R R^T + E exponents b <= 40 (max 40)
+PASS  check_all.log: 18 VERIFIED lines, 0 FAILED
+PASS  negative controls: 21 rejected, 0 not rejected
+PASS  n=8,9,10: |SDP - kappa_n| < 5e-26 (max 4.02e-26)
+PASS  n=8,9,10: lambda1 SDP = c_n
+PASS  kappa_n/c_n = n^3(3n-4)^3/(108(n-1)^4(n-2)^2)
+PASS  d/dn log(kappa/c) = -4(3n^2-8n+6)/(n(n-1)(n-2)(3n-4))
+PASS  3n^2-8n+6 has negative discriminant; limit = 27/108 = 1/4
+PASS  block-size counts 36+21+1+1 = 59, 10+10+1+1 = 22
+PASS  dimension identities 8+6(n-2)+(n-1)(n-4)/2+(n-2)(n-3)/2 = q and 4+4(n-1)+n(n-3)/2+(n-1)(n-2)/2 = q
+PASS  reduced problem: 59 + 22 parameters, 51 orbit equations (n=7 log)
+PASS  Zhong threshold 2*ceil(m/2)^2 = 8 (m=4), 18 (m=5)
+PASS  m=5: lambda2(5,5) = 144.6488 > 120 (paper: 144.6488)
+PASS  m=5: lambda2/c_n = 0.935, 0.791, 0.703 for n=6,7,8
+PASS  m=5: lambda1 = c_n for n=5..8
+PASS  n=6: A_0 has exact eigenvalues 0 and 16/5
+PASS  n=6: other roots within 2e-15 of 1/4 and of the roots of t^2-(11/5)t+7/40 (max 1.986E-15)
+PASS  n=7: A_0 has exact eigenvalues 0 and 133/36
+PASS  Lemma 7: p_n(1) = |D_n| = c_n (n=4..7)
+
+43/43 claims pass

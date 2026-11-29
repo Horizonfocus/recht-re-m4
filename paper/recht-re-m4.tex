@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+% ---- edit these two lines before publishing --------------------------------------------------------
+\newcommand{\authorline}{Dominic\\[2pt] {\small Computer-assisted proof, prepared with Claude (Anthropic)}}
+\newcommand{\repo}{\url{https://github.com/Horizonfocus/recht-re-m4}}
+% -----------------------------------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\X}{\mathcal{X}}
+
+\title{The Recht--R\'e noncommutative AM--GM inequality for products of four matrices:\\
+sharp constants for $n\le 7$ and the complete case $m=4$}
+\author{\authorline}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive semidefinite matrices $A_1,\dots,A_n$ with $\sum_i A_i\preceq nI$ let
+$p_n=\sum A_{j_1}A_{j_2}A_{j_3}A_{j_4}$, summed over ordered $4$-tuples of distinct indices.
+The case $m=4$ of the Recht--R\'e conjecture asserts $-c_nI\preceq p_n\preceq c_nI$ with $c_n=n!/(n-4)!$.
+We prove it for $n=4,5,6,7$ with sharp constants. The upper constant $c_n$ is attained at $A_i=I$. The best
+lower constant is exactly
+\[
+  \kappa_n=\frac{n^4(n-3)(3n-4)^3}{108\,(n-1)^3(n-2)}\in\Bigl\{\tfrac{16384}{729},\ \tfrac{831875}{10368},\
+  \tfrac{24696}{125},\ \tfrac{11796113}{29160}\Bigr\},
+\]
+and it is attained by explicit matrices. Together with Zhong's theorem for $n\ge 8$, the case $m=4$ of the
+conjecture holds for every $n$. The proofs are exact rational sum-of-squares identities in the free algebra,
+together with explicit extremal matrices. An independent program checks all of them in exact arithmetic; the data
+and code are public.
+\end{abstract}
+
+\section{The problem}
+
+Recht and R\'e~\cite{RR} showed that, for least-squares problems, sampling \emph{without} replacement beats
+sampling \emph{with} replacement in several stochastic algorithms, provided a noncommutative version of the
+arithmetic--geometric mean inequality holds. In the form stated by Lai and Lim~\cite[Conj.~1]{LL}, the
+inequality reads as follows. For $m\le n$ and positive semidefinite (PSD) matrices $A_1,\dots,A_n$,
+\begin{equation}\label{eq:RR}
+  \Bigl\|\tfrac{(n-m)!}{n!}\!\!\sum_{\substack{j_1,\dots,j_m\\ \text{distinct}}}\!\! A_{j_1}\cdots A_{j_m}\Bigr\|
+  \;\le\;\Bigl\|\tfrac{1}{n^m}\!\!\sum_{j_1,\dots,j_m=1}^n\!\! A_{j_1}\cdots A_{j_m}\Bigr\|
+  =\Bigl\|\tfrac1n\sum_i A_i\Bigr\|^m ,
+\end{equation}
+where $\|\cdot\|$ is the operator norm. For numbers this is Maclaurin's inequality; for matrices the order of the
+factors matters.
+
+\emph{Known results.} Lai and Lim proved~\eqref{eq:RR} for $m=2,3$ and all $n$, and disproved it for
+$(m,n)=(5,5)$. They also wrote that the case $m=4$ remained open~\cite{LL}. Their method reduces each pair
+$(m,n)$ to semidefinite programs via the convex Positivstellensatz of Helton, Klep and McCullough~\cite{HKM}.
+De Sa~\cite{DS} gave further counterexamples together with a learning task in which with-replacement sampling
+wins. Zhong~\cite[Thm.~1.2]{Zho} proved the two-sided Loewner form of~\eqref{eq:RR} (Lemma~\ref{lem:forms})
+whenever $n\ge 2\lceil m/2\rceil^2$, which means $n\ge8$ for $m=4$.
+
+Throughout, $m=4$, $c_n:=n(n-1)(n-2)(n-3)$, and
+\begin{gather*}
+  \X_n(d):=\bigl\{X=(X_0,\dots,X_{n-1})\in(\mathbb S^d)^n:\ X_i\succeq0,\ \textstyle\sum_iX_i\preceq nI_d\bigr\},\\
+  p_n(X)=\sum_{j\in D_n} X_{j_1}X_{j_2}X_{j_3}X_{j_4},
+\end{gather*}
+where $\mathbb S^d$ is the space of real symmetric $d\times d$ matrices and $D_n$ is the set of ordered
+$4$-tuples $j=(j_1,j_2,j_3,j_4)$ of distinct indices, so $|D_n|=c_n$. We index the matrices from $0$, as in the
+data files. Here $p_n(X)$ is symmetric, because reversing a tuple
+permutes the distinct $4$-tuples. Define
+$\lambda_1(n):=\sup_{d,X\in\X_n(d)}\lambda_{\max}(p_n(X))$ and
+$\lambda_2(n):=\sup_{d,X\in\X_n(d)}\bigl(-\lambda_{\min}(p_n(X))\bigr)$.
+
+\begin{lemma}\label{lem:forms}
+For fixed $n$, inequality~\eqref{eq:RR} with $m=4$ holds for all PSD $A_i$ of all sizes if and only if
+$\lambda_1(n)\le c_n$ and $\lambda_2(n)\le c_n$.
+\end{lemma}
+\begin{proof}
+Both sides of~\eqref{eq:RR} are homogeneous of degree $4$ in $A$. If $\sum A_i=0$, then all $A_i=0$. Otherwise,
+rescale so that $\|\frac1n\sum A_i\|=1$, i.e.\ $\sum A_i\preceq nI$ with equality in norm. The right-hand side of
+\eqref{eq:RR} is then $1$, and the left-hand side is $\|p_n(A)\|/c_n$. Finally,
+$\|H\|=\max(\lambda_{\max}(H),-\lambda_{\min}(H))$ for symmetric $H$.
+\end{proof}
+
+\section{Results}
+
+\begin{theorem}\label{thm:main}
+For $n\in\{4,5,6,7\}$ we have $\lambda_1(n)=c_n$ and $\lambda_2(n)=\kappa_n$, with $\kappa_n$ as in the abstract:
+\begin{center}\upshape
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $\lambda_1(n)=c_n$ & $\lambda_2(n)=\kappa_n$ & decimal & $\kappa_n/c_n$\\
+\midrule
+4 & 24 & $16384/729=2^{14}/3^{6}$ & 22.4746227709\ldots & 0.9364\\
+5 & 120 & $831875/10368=5^4\,11^3/(2^7 3^4)$ & 80.2348572530\ldots & 0.6686\\
+6 & 360 & $24696/125=2^3 3^2 7^3/5^3$ & 197.568 & 0.5488\\
+7 & 840 & $11796113/29160=7^4 17^3/(2^3 3^6 5)$ & 404.5306241426\ldots & 0.4816\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both suprema are attained. $\lambda_1$ is attained at $d=1$, $X_i=1$. $\lambda_2$ is attained by explicit real
+matrices of size $r_n=(n^2-n+2)/2=7,11,16,22$. Hence~\eqref{eq:RR} holds for $(m,n)=(4,4),(4,5),(4,6),(4,7)$.
+The bounds remain valid for complex Hermitian matrices and for bounded self-adjoint operators on a Hilbert space.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For every $n\ge4$, the Recht--R\'e inequality~\eqref{eq:RR} holds for $m=4$ (real PSD matrices).
+\end{corollary}
+\begin{proof}
+For $n\le7$, combine Theorem~\ref{thm:main} with Lemma~\ref{lem:forms}. For $n\ge8$, combine
+\cite[Thm.~1.2]{Zho} with Lemma~\ref{lem:forms}.
+\end{proof}
+
+The case $n\ge 8$ rests on Zhong's preprint, which is not yet refereed (v1, 4 October 2026). Theorem~\ref{thm:main}
+does not depend on it. With Corollary~\ref{cor:all}, the conjecture is settled for every $n$ whenever $m\le4$,
+whereas it fails at $(m,n)=(5,5)$~\cite{LL}.
+
+\begin{conjecture}\label{conj:closed}
+$\lambda_2(n)=\kappa_n$ for all $n\ge4$.
+\end{conjecture}
+The ratio $\kappa_n/c_n=\frac{n^3(3n-4)^3}{108(n-1)^4(n-2)^2}$ is strictly decreasing for real $n>2$, with limit
+$\frac{27}{108}=\frac14$. Indeed, its logarithmic derivative equals
+$-4(3n^2-8n+6)/\bigl(n(n-1)(n-2)(3n-4)\bigr)<0$.
+
+For $n=8,9,10$, the value of the semidefinite program of Section~\ref{sec:found} (computed in 256-bit
+arithmetic) agrees with $\kappa_n$ to within $5\cdot10^{-26}$. This SDP value equals $\lambda_2(n)$ by the convex
+Positivstellensatz~\cite{HKM}. It applies because after substituting $x_i=\frac12+y_i$ and a constant congruence,
+the defining linear pencil becomes monic, while the degree $4\le2\cdot2+1$ is preserved.
+
+\section{Certificates and why they prove Theorem~\ref{thm:main}}\label{sec:cert}
+
+Let $\R\langle x\rangle$ be the free algebra on symmetric letters $x_0,\dots,x_{n-1}$. Its involution ${}^*$
+fixes the letters and reverses words. Let $w_1=\varnothing,w_2,\dots,w_q$ be all words of length $\le2$, so
+$q=1+n+n^2$. Put $\ell_k=x_k$ for $k<n$ and $\ell_n=n-\sum_i x_i$. A \emph{certificate} for
+``$\sigma p_n\preceq\lambda$'' ($\sigma=\pm1$) is a tuple of real symmetric PSD $q\times q$ matrices
+$Y_0,\dots,Y_n$ with
+\begin{equation}\label{eq:cert}
+  \lambda-\sigma p_n=\sum_{k=0}^n\sum_{a,b=1}^q (Y_k)_{ab}\,w_a^*\,\ell_k\,w_b\qquad\text{in }\R\langle x\rangle .
+\end{equation}
+
+\begin{lemma}[soundness]\label{lem:sound}
+If~\eqref{eq:cert} holds with all $Y_k\succeq0$, then $\sigma p_n(X)\preceq\lambda I$ for every $X\in\X_n(d)$ and
+every $d$. The same holds for complex Hermitian matrices and for bounded operators.
+\end{lemma}
+\begin{proof}
+Let $W(X)\in\R^{qd\times d}$ stack $w_1(X),\dots,w_q(X)$. Since the $X_i$ are symmetric,
+$w_a(X)\tr=w_a^*(X)$, so the $k$-th summand evaluated at $X$ equals $W(X)\tr\,(Y_k\otimes\ell_k(X))\,W(X)$. Here
+$\ell_k(X)=X_k\succeq0$ for $k<n$ and $\ell_n(X)=nI-\sum X_i\succeq0$. A Kronecker product of PSD matrices is PSD,
+so every summand is PSD, and $\lambda I-\sigma p_n(X)\succeq0$.
+\end{proof}
+
+\begin{lemma}[factorization-free PSD test]\label{lem:psd}
+Let $M=RR\tr+E$ with $E$ symmetric and $E_{ii}\ge\sum_{j\ne i}|E_{ij}|$ for all $i$. Then $M\succeq0$.
+\end{lemma}
+\begin{proof}
+First, $x\tr RR\tr x=\|R\tr x\|^2\ge0$. Second, by $2|x_ix_j|\le x_i^2+x_j^2$ and the symmetry of $|E_{ij}|$,
+$x\tr Ex\ge\sum_iE_{ii}x_i^2-\sum_{i\ne j}|E_{ij}|\tfrac{x_i^2+x_j^2}{2}=\sum_ix_i^2\bigl(E_{ii}-\sum_{j\ne i}|E_{ij}|\bigr)\ge0$.
+\end{proof}
+
+\emph{Tight constants force singular Gram matrices.} If $\lambda$ equals the optimal constant, every certificate
+is degenerate in a predictable way.
+\begin{lemma}[the forced face]\label{lem:face}
+Every certificate with $\sigma=+1$ and $\lambda=c_n$ satisfies $Y_ke=0$ for $k<n$, where $e=(1,\dots,1)\tr$.
+Equivalently, $Y_k=PZ_kP\tr$, where $Z_k$ is $Y_k$ with the row and column of $\varnothing$ deleted, and $P$ is the
+$q\times(q-1)$ matrix with columns $e_a-e_1$, $a=2,\dots,q$.
+\end{lemma}
+\begin{proof}
+Evaluate~\eqref{eq:cert} at the $1\times1$ point $x_i=1$, where $w_a(1)=1$ for all $a$. The left-hand side is
+$c_n-p_n(1)=0$. The right-hand side is $\sum_{k<n}e\tr Y_ke+e\tr Y_ne\,(n-n)$. Each term is $\ge0$, so
+$e\tr Y_ke=0$, hence $Y_ke=0$. For a symmetric $Y$ with $Ye=0$, the zero row sums give $Y_{1b}=-\sum_{a\ge2}Y_{ab}$
+and $Y_{11}=\sum_{a,b\ge2}Y_{ab}$. These are exactly the entries of $PZP\tr$.
+\end{proof}
+At $\lambda=\kappa_n$ the same phenomenon occurs with a larger face. Let $(A,\xi)$ be an extremal pair, with
+$\xi\tr(\kappa_n+p_n(A))\xi=0$. Evaluating~\eqref{eq:cert} at $A$ and compressing to $\xi$ (as in the proof of
+Lemma~\ref{lem:face}) gives $Y_kM_k=0$ for all $k$, where
+$M_k=\bigl(\xi\tr w_a(A)\tr\ell_k(A)w_b(A)\xi\bigr)_{a,b}$ is the localizing moment matrix. Our certificates
+there have the form $Y_k=N_kZ_kN_k\tr$, where the integer matrices $N_k$ span the rational kernels of the $M_k$.
+These kernels have dimension $q-\binom n2$ for $k<n$ and $q-\binom{n-1}2$ for $k=n$. In all cases the data store integer
+matrices $P_k$ and rational $Z_k\succ0$ with $Y_k=P_kZ_kP_k\tr$, so that $Y_k\succeq0$.
+
+\begin{lemma}[explicit lower bounds]\label{lem:lower}
+Let $G\in\Q^{r\times r}$ be symmetric positive definite, and let $M_0,\dots,M_{n-1}\in\Q^{r\times r}$ be symmetric
+with $M_k\succeq0$ and $nG-\sum_kM_k\succeq0$. Let $e\in\Q^r$ with $e\tr Ge=1$, and put $\hat X_k=G^{-1}M_k$ and
+$\rho=e\tr G\,p_n(\hat X)\,e$. Then the real symmetric matrices $A_k=G^{1/2}\hat X_kG^{-1/2}$ lie in $\X_n(r)$, and
+$\lambda_{\min}(p_n(A))\le\rho$. In particular $\lambda_2(n)\ge-\rho$.
+\end{lemma}
+\begin{proof}
+Write $H=G^{1/2}$. Then $A_k=H^{-1}M_kH^{-1}$, which is symmetric and PSD. Moreover
+$\sum A_k=H^{-1}(\sum M_k)H^{-1}\preceq H^{-1}(nG)H^{-1}=nI$. Similarity is multiplicative, so
+$p_n(A)=Hp_n(\hat X)H^{-1}$. For the unit vector $\xi=He$ we get
+$\xi\tr p_n(A)\xi=e\tr Gp_n(\hat X)e=\rho$.
+\end{proof}
+The data come from an exact rational optimal moment functional $L$ on words of length $\le5$, through the
+truncated GNS construction. Here $G=(L(w_a^*w_b))_{a,b\in B}$, $M_k=(L(w_a^*x_kw_b))_{a,b\in B}$ for a basis $B$ of
+$r_n$ words, and $e$ corresponds to $\varnothing$. Only the hypotheses of the lemma are used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n\in\{4,\dots,7\}$.
+\begin{itemize}
+\item $\lambda_1\ge c_n$, because $X_i=1$ ($d=1$) is feasible and $p_n(1)=c_n$.
+\item $\lambda_1\le c_n$ and $\lambda_2\le\kappa_n$ follow from Lemma~\ref{lem:sound}, applied to the certificate
+files listed in Section~\ref{sec:verify} ($\sigma=+1$, $\lambda=c_n$, respectively $\sigma=-1$, $\lambda=\kappa_n$).
+\item $\lambda_2\ge\kappa_n$ follows from Lemma~\ref{lem:lower}, applied to the extremal data files.
+\end{itemize}
+The finite computations below verify the hypotheses of these lemmas, all in exact rational arithmetic.
+\end{proof}
+
+\section{Verification}\label{sec:verify}
+
+The certificate files store exact rationals as strings. For each of them the independent checker
+(\texttt{check\_independent.py}) verifies:
+\begin{enumerate}[label=(\roman*)]
+\item the identity~\eqref{eq:cert}, by exact noncommutative expansion in SymPy~\cite{SymPy}, and additionally by
+exact evaluation at random rational $3\times3$ symmetric tuples;
+\item $Y_k=P_kZ_kP_k\tr$, exactly;
+\item positive definiteness of every Gram matrix, whether stored in full ($Y_k$) or in reduced form ($Z_k$).
+This is checked twice: by Sylvester's criterion with FLINT determinants~\cite{FLINT}, and by Lemma~\ref{lem:psd}. For the latter the file stores an integer lower-triangular
+$R$ and an exponent $b\le40$; the checker forms $E=M-RR\tr/4^{b}$ with Python integers and tests diagonal
+dominance.
+\end{enumerate}
+For each extremal file, \texttt{verify\_lower\_exact.py} checks the following.
+\begin{itemize}
+\item $G\succ0$, by Sylvester's criterion.
+\item $M_k\succeq0$ and $nG-\sum M_k\succeq0$. For each such matrix $A$ it uses a maximal nonsingular principal
+submatrix $A_{JJ}$: it checks $A_{JJ}\succ0$ (Sylvester) and $A=A_{:,J}A_{JJ}^{-1}A_{J,:}$, which gives
+$A=W\tr A_{JJ}W\succeq0$.
+\item $e\tr Ge=1$ and $\rho=-\kappa_n$, with Python fractions.
+\end{itemize}
+The checkers share no code with the construction and use no floating point in any decision.
+
+The files are named as follows (with $c_n$ and $\kappa_n=a/b$ written out).
+\begin{itemize}
+\item Upper side, $\lambda=c_n$: \texttt{cert4$n$\_lambda1\_le\_$c_n$.json}, the full-size construction (for
+$n=7$ the name ends in \texttt{\_fullsize}). For $n\ge5$ there is also a second, symmetric construction, ending in
+\texttt{\_sym}.
+\item Lower side, $\lambda=\kappa_n$: \texttt{cert4$n$\_lambda2\_le\_$a$\_$b$\_exact.json}.
+\item Extremal data: \texttt{extremal4$n$\_exact\_dim$r_n$.json}.
+\end{itemize}
+All $18$ files print \texttt{VERIFIED} from a clean copy. This count includes the margin certificates for
+$\lambda_2\le c_n$ at $n=4,5,6$. The smallest eigenvalue of a reduced Gram block on the tight upper side is
+$0.0199,\,0.0373,\,0.0462,\,0.0501$ for $n=4,\dots,7$ (full-size certificates).
+\begin{itemize}
+\item \emph{Negative controls.} $21$ deliberately corrupted files are all rejected, each at the intended check.
+The corruptions include: a constant lowered to $359.999$ or $839.9999$; one Gram entry changed by $10^{-30}$;
+a change affecting only words of length $5$; an indefinite $Z_k$; a tampered $R$ (caught only by
+Lemma~\ref{lem:psd}, which shows the two PSD proofs are independent); a lower-bound claim raised by $10^{-20}$;
+and an infeasible $G$.
+\item \emph{Two constructions.} The tight upper certificates for $n=5,6,7$ were built twice: by the full-size
+method and by the symmetric method of Section~\ref{sec:found}. All of these certificates pass the checker.
+\item \emph{Falsification.} For $n=6$ we tried $6000$ random real and complex tuples (sizes $1$--$16$). For
+$n=6,7$ we ran gradient-based adversarial searches (sizes $3$--$22$, analytic gradients checked against finite
+differences). None exceeded $c_n$ or $\kappa_n$.
+\end{itemize}
+
+\section{How the certificates were found}\label{sec:found}
+
+This section is not needed for correctness. Finding a certificate~\eqref{eq:cert} is a semidefinite program (SDP)
+with $n+1$ blocks of size $q$ and one linear equation per word of length $\le5$ up to reversal ($735$, $2046$,
+$4816$, $10032$ equations for $n=4,\dots,7$). By~\cite{HKM}, as used in~\cite{LL}, its optimal value is exactly
+$\lambda_1(n)$, respectively $\lambda_2(n)$.
+
+\emph{Symmetry.} Relabelling the letters by $\pi\in S_n$ maps certificates to certificates. Averaging, which by
+concavity of $\lambda_{\min}$ does not decrease the smallest eigenvalue, shows that we may take
+$Y_k=\Pi_{(0k)}Y_0\Pi_{(0k)}\tr$ with $Y_0$ invariant under $\mathrm{Stab}(0)$ and $Y_n$ invariant under $S_n$.
+For every $n\ge5$ this leaves $59+22$ orbit parameters and $51$ orbit equations.
+
+\emph{Precision.} Double-precision interior-point solvers (Clarabel~\cite{GC} via CVXPY~\cite{CVXPY}) stall near
+$10^{-8}$ on these degenerate problems. SDPA-GMP~\cite{SDPA} at 256 bits reaches residuals of about $10^{-30}$.
+This revealed that the optimal values are rational and that the optimal faces are rational subspaces. Strict
+complementarity holds, with (rank of moment matrix, rank of SOS Gram matrix) summing to $q$ in each block.
+
+\emph{Exactness.} The high-precision analytic centres were rounded and then projected exactly onto the linear
+conditions: the identity together with the face equations. This gives rational $Z_k\succ0$. Their smallest eigenvalues are
+$3$--$4\cdot10^{-3}$ for the symmetric upper certificates, and between $9\cdot10^{-10}$ and $7\cdot10^{-6}$ at
+$\kappa_n$. In the same way the moment analytic centre was projected onto its face, giving the extremal data of
+Lemma~\ref{lem:lower}. The full-size upper certificates were built independently. Their margin SDP (Clarabel) was
+restricted to the face of Lemma~\ref{lem:face}. That face system has rank exactly $\#\text{equations}-n$. We proved this
+structurally; for $n\le6$ we also confirmed it by a full rank computation modulo $2^{61}-1$. The result was then rounded and
+corrected exactly.
+
+\section{Remarks and open problems}
+
+\begin{itemize}
+\item \emph{Extremal structure.} The extremal matrices act on spaces of dimension $1+(n-1)+\binom{n-1}2$. The
+localizing matrices $M_0$ and $M_n$ of the extremal functional have ranks $\binom n2$ and $\binom{n-1}2$. For the files' $A_0$, the characteristic
+polynomial has the exact roots $0$ and $\frac{16}5$ ($n=6$), respectively $0$ and $\frac{133}{36}$ ($n=7$). The
+remaining roots lie within $2\cdot10^{-15}$ of $\frac14$ and of the roots of $t^2-\frac{11}{5}t+\frac{7}{40}$
+($n=6$). For each $n=4,\dots,7$ the optimal moment face is $3$-dimensional, and the files use a generic rational point
+of it. A special
+optimal point with exactly these spectra presumably exists.
+\item \emph{A proof for all $n$.} For every $n\ge5$, the reduced SDP has the same $81$ unknowns and $51$ orbit
+equations, with coefficients depending polynomially on $n$. The counts $59=36+21+1+1$ and $22=10+10+1+1$ are
+consistent with the invariant Gram matrices block-diagonalizing into blocks of the $n$-independent sizes
+$8,6,1,1$ and $4,4,1,1$. A certificate whose entries are rational functions of $n$ would prove
+Conjecture~\ref{conj:closed}. It would also give a proof of Corollary~\ref{cor:all} that is independent
+of~\cite{Zho}.
+\item \emph{The case $m=5$.} The same method applies, since $\deg p=5=2\cdot2+1$. Here Zhong's theorem covers
+$n\ge18$, and $(5,5)$ fails (the SDP gives $\lambda_2=144.6488>120$). The 256-bit SDP values give
+$\lambda_1=c_n$ and $\lambda_2/c_n=0.935,\,0.791,\,0.703$ for $n=6,7,8$. This suggests that~\eqref{eq:RR} holds for
+$m=5$ and every $n\ge6$; the cases $6\le n\le17$ are open.
+\end{itemize}
+
+\paragraph{Data, code and AI assistance.}
+The certificates, both checkers, all construction scripts and logs are in \repo{}. The problem search,
+computations and this write-up were carried out with Claude (Anthropic). All claims rest on the exact data files,
+which anyone can check with the provided programs (\texttt{python-flint} 0.9.0, SymPy 1.14).
+
+\begin{thebibliography}{99}\small
+\bibitem{CVXPY} S.~Diamond and S.~Boyd, CVXPY: a Python-embedded modeling language for convex optimization,
+\emph{J.\ Mach.\ Learn.\ Res.} 17 (2016), no.~83, 1--5.
+\bibitem{DS} C.~M.~De~Sa, Random reshuffling is not always better, \emph{Advances in Neural Information
+Processing Systems} 33 (NeurIPS 2020).
+\bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
+\bibitem{GC} P.~J.~Goulart and Y.~Chen, Clarabel: an interior-point solver for conic programs with quadratic
+objectives, \emph{Math.\ Program.\ Comput.} (2026), doi:10.1007/s12532-026-00320-7; arXiv:2405.12762.
+\bibitem{HKM} J.~W.~Helton, I.~Klep and S.~McCullough, The convex Positivstellensatz in a free algebra,
+\emph{Adv.\ Math.} 231 (2012), no.~1, 516--534.
+\bibitem{LL} Z.~Lai and L.-H.~Lim, Recht--R\'e noncommutative arithmetic-geometric mean conjecture is false,
+\emph{Proc.\ 37th ICML}, PMLR 119 (2020), 5608--5617; arXiv:2006.01510 (statement of Conj.~1 as in the arXiv
+version).
+\bibitem{SymPy} A.~Meurer et al., SymPy: symbolic computing in Python, \emph{PeerJ Comput.\ Sci.} 3 (2017), e103.
+\bibitem{RR} B.~Recht and C.~R\'e, Toward a noncommutative arithmetic-geometric mean inequality: conjectures,
+case-studies, and consequences, \emph{Proc.\ 25th COLT}, PMLR 23 (2012), 11.1--11.24; arXiv:1202.4184.
+\bibitem{SDPA} M.~Yamashita, K.~Fujisawa, K.~Nakata, M.~Nakata, M.~Fukuda, K.~Kobayashi and K.~Goto,
+A high-performance software package for semidefinite programs: SDPA~7, Research Report B-460, Tokyo Institute of
+Technology, 2010.
+\bibitem{Zho} Y.~Zhong, When the noncommutative AM-GM inequality holds, arXiv:2610.04874 (2026).
+\end{thebibliography}
+\end{document}

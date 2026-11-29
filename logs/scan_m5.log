@@ -1,0 +1,4 @@
+m=5, n=5: bound 120; lambda1 = 120.0 [pdOPT] (ratio 1.0);  lambda2 = 144.64875348339533429 [pdOPT] (ratio 1.205406279)  (6s)
+m=5, n=6: bound 720; lambda1 = 720.0 [pdOPT] (ratio 1.0);  lambda2 = 673.18875289742024088 [pdOPT] (ratio 0.934984379)  (14s)
+m=5, n=7: bound 2520; lambda1 = 2520.0 [pdOPT] (ratio 1.0);  lambda2 = 1994.2776114587904133 [pdOPT] (ratio 0.7913800045)  (29s)
+m=5, n=8: bound 6720; lambda1 = 6720.0 [pdOPT] (ratio 1.0);  lambda2 = 4724.9256633763851397 [pdOPT] (ratio 0.703113938)  (57s)

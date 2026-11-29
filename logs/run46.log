@@ -1,0 +1,23 @@
+(m,n)=(4,6): d=2, basis q=43, blocks=7, canonical equations=4816, bound=360
+/home/claude/work/rr/ncsos.py:133: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, verbose=verbose, **opts)
+lambda1: SOS = 359.9999999980 [optimal]   moment = 359.9999938679 [optimal_inaccurate]   gap = 6.13e-06   (29s)
+   SOS max|residual| = 5.68e-14;  min eig Y_k = ['-9.1e-12', '-8.0e-12', '-6.9e-12', '-7.9e-12', '-7.2e-12', '-8.1e-12', '1.0e-01']
+   rank Y_k (eig > 1e-6) = [42, 42, 42, 42, 42, 42, 43] of 43;  rank M_k (eig > 1e-6) = [6, 6, 6, 6, 6, 6, 1]
+   Y_0: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.062137   0.062137  ]
+   Y_1: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.062137   0.062137  ]
+   Y_2: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.06213699 0.062137  ]
+   Y_3: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.06213699 0.062137  ]
+   Y_4: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.062137   0.062137  ]
+   Y_5: kernel dim 1, |projection of e onto kernel| = 1.00000000, next eigenvalues [0.01106166 0.06213699 0.062137  ]
+   Y_6: kernel dim 0, |projection of e onto kernel| = 0.00000000, next eigenvalues [0.10252505 0.18850305 0.18850306]
+/home/claude/work/rr/ncsos.py:120: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, verbose=verbose, **opts)
+lambda2: SOS = 197.5679996202 [optimal_inaccurate]   moment = 197.5676854229 [optimal_inaccurate]   gap = 3.14e-04   (70s)
+   SOS max|residual| = 2.75e-09;  min eig Y_k = ['-3.6e-09', '-6.2e-09', '-4.1e-09', '-4.1e-09', '-1.0e-08', '-3.7e-09', '1.9e-10']
+   rank Y_k (eig > 1e-6) = [28, 28, 28, 28, 28, 28, 33] of 43;  rank M_k (eig > 1e-6) = [32, 32, 32, 32, 32, 32, 31]
+lambda2 moment functional: max deviation under S_6 relabelling = 1.34e-04
+GNS tol=1e-10: dim=42  min eig X_i=-1.11e-01  max eig sum X=5.9999999134  v'p(X)v=-197.56763274  lambda_min p(X)=-197.56782109
+GNS tol=1e-08: dim=36  min eig X_i=5.66e-08  max eig sum X=5.9999998996  v'p(X)v=-197.56757810  lambda_min p(X)=-197.56758797
+GNS tol=1e-06: dim=16  min eig X_i=1.32e-06  max eig sum X=5.9999997585  v'p(X)v=-197.56694318  lambda_min p(X)=-197.56695270
+done (73s)

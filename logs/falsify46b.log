@@ -1,0 +1,18 @@
+gradient check: finite difference -12.47318180 vs analytic -12.47318180
+   dim  7 start 0: -lambda_min = 148.51492852  (176 it)   exceeds 197.568: False
+   dim  7 start 1: -lambda_min = 152.46382518  (202 it)   exceeds 197.568: False
+   dim  7 start 2: -lambda_min = 157.57891813  (356 it)   exceeds 197.568: False
+   dim  7 start 3: -lambda_min = 157.98131508  (390 it)   exceeds 197.568: False
+   dim 11 start 0: -lambda_min = 165.15068948  (398 it)   exceeds 197.568: False
+   dim 11 start 1: -lambda_min = 176.74109125  (315 it)   exceeds 197.568: False
+   dim 11 start 2: -lambda_min = 183.56869002  (279 it)   exceeds 197.568: False
+   dim 11 start 3: -lambda_min = 181.08297862  (321 it)   exceeds 197.568: False
+   dim 16 start 0: -lambda_min = 157.75453749  (262 it)   exceeds 197.568: False
+   dim 16 start 1: -lambda_min = 167.25998483  (255 it)   exceeds 197.568: False
+   dim 16 start 2: -lambda_min = 179.38413666  (391 it)   exceeds 197.568: False
+   dim 16 start 3: -lambda_min = 174.41842907  (499 it)   exceeds 197.568: False
+   dim 22 start 0: -lambda_min = 165.02576606  (290 it)   exceeds 197.568: False
+   dim 22 start 1: -lambda_min = 175.21222586  (296 it)   exceeds 197.568: False
+   dim 22 start 2: -lambda_min = 161.90988366  (203 it)   exceeds 197.568: False
+   dim 22 start 3: -lambda_min = 157.89029894  (212 it)   exceeds 197.568: False
+best: 183.5686900155  vs proven sharp value 197.568  (44s)
